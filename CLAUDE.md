@@ -19,6 +19,7 @@
 - ネタ帳：docs/parenting-ideas.md、docs/jitan-ai-series.md
 
 ## 作業のきまり
+- @nozomi.ai.wand のカルーセル・リールを作る・直すときは、必ずスキル instagram-post（.claude/skills/instagram-post/SKILL.md）に沿う。コンサルの方のアドバイスと発信の軸Bから絶対にぶらさない（希の決定・12/6）
 - ブランチ claude/funny-volta-942k7w にコミットしてプッシュする。コミットにモデル名を書かない
 - 毎日のTODOページ：daily-plan.html → Artifact https://claude.ai/code/artifact/SutKZWaYGN6JnToYGPXAna（別の会話からは url を指定し、先に read する）
 - 投稿文をTODOページの「この日の投稿文」に流し込む：python3 tools/posts_to_todo.py
