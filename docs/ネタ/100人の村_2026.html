@@ -1,0 +1,116 @@
+<title>100人の村 2026</title>
+<meta name="claude:search" content="世界を100人の村にたとえて、2026年のデータを子どもにも分かるように絵で見せるページ。100人の小さな人の絵の色が変わり、インターネットやAI、水や電気などの人数がひと目で分かる。ボタンでテーマを切りかえる、かわいい絵本のような図解。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#cfeeff;--sky2:#a9dcff;--ink:#23324a;--soft:#5b6b83;--card:#ffffff;--off:#dfe6ee}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--sky);color:var(--ink);font:16px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.hero{background:linear-gradient(#bfe7ff,var(--sky));margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem);position:relative;overflow:hidden}
+.wrap{max-width:1040px;margin:0 auto;position:relative;z-index:1}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.1;margin:0 0 8px;font-weight:900}
+.lead{margin:0;font-size:17px;color:var(--soft)}
+.lead b{color:var(--ink)}
+.cloud{position:absolute;background:#fff;border-radius:999px;opacity:.85}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.c1{width:140px;height:44px;top:28px;right:8%}.c1::before{width:60px;height:60px;left:22px;top:-28px}.c1::after{width:44px;height:44px;left:70px;top:-18px}
+.c2{width:96px;height:32px;top:96px;right:30%;opacity:.6}.c2::before{width:42px;height:42px;left:16px;top:-20px}.c2::after{width:30px;height:30px;left:48px;top:-12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.chips button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid #fff;background:#ffffffb3;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--c,#ff6f91);border-color:var(--c,#ff6f91);color:#fff}
+.chips button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:20px}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
+.village{background:var(--card);border-radius:28px;padding:clamp(14px,3vw,24px);box-shadow:0 8px 0 var(--sky2)}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(2px,.8vw,6px)}
+.grid svg{width:100%;height:auto;display:block}
+.p{transition:fill .35s}
+@media(prefers-reduced-motion:reduce){.p{transition:none}}
+.say{background:var(--card);border-radius:28px;padding:clamp(18px,3vw,28px);box-shadow:0 8px 0 var(--sky2)}
+.big{font-size:clamp(56px,10vw,88px);font-weight:900;line-height:1;margin:0;color:var(--c)}
+.big small{font-size:.35em;margin-left:4px;color:var(--ink)}
+.q{font-size:20px;font-weight:900;margin:0 0 6px}
+.say p{margin:10px 0 0}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:15px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+.all{background:#fff}
+.rows{display:grid;gap:10px;margin-top:16px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:15px}
+.bar{height:18px;background:var(--off);border-radius:999px;overflow:hidden}
+.bar span{display:block;height:100%;border-radius:999px}
+.row b{text-align:right}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) 3.6em}.row .bar{grid-column:1/-1;order:3}}
+h2{font-size:clamp(24px,4vw,32px);margin:0;font-weight:900}
+.src{font-size:13px;color:var(--soft)}
+.src a{color:var(--soft)}
+footer{background:var(--sky)}
+</style>
+
+<section class="band hero">
+  <div class="cloud c1"></div><div class="cloud c2"></div>
+  <div class="wrap">
+    <h1>せかいが もし<br>100人の村 だったら</h1>
+    <p class="lead">2026年の せかいの人は 約83億人。<b>100人に ちぢめると、1人は 約8,300万人</b>。ボタンをおして、どんな人が 何人いるか 見てみよう。</p>
+    <div class="chips" id="chips" role="group" aria-label="テーマをえらぶ"></div>
+    <div class="stage">
+      <div class="village"><div class="grid" id="grid" aria-hidden="true"></div></div>
+      <div class="say" id="say" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band all">
+  <div class="wrap">
+    <h2>ぜんぶ ならべて くらべてみよう</h2>
+    <p class="lead">インターネットを つかう人は 4人に3人。でも、きれいな水が のめない人も 4人に1人 いるよ。</p>
+    <div class="rows" id="rows"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap src">
+    <p><b>このデータについて</b>　数字は 四捨五入した 約の数です。データの年は 2024〜2026年で、こうもくごとに ちがいます。携帯電話は「10さい以上」、AIは「はたらく年代のおとな」の中での わりあいです。AIの数字は Microsoft が じぶんのデータから出した すいけいです。中南米・北米・子ども・お年寄りの数は、ほかの数より あらい めやすです。</p>
+    <p>出典：<a href="https://www.itu.int/en/mediacentre/Pages/PR-2026-11-03-Facts-and-Figures.aspx">ITU Facts and Figures 2026</a>／<a href="https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/">Microsoft AI Diffusion 2026</a>／<a href="https://www.un.org/en/desa/WUP-2025">UN World Urbanization Prospects 2025</a>／<a href="https://ourworldindata.org/un-population-2024-revision">UN World Population Prospects 2024</a>／<a href="https://www.worldbank.org/en/news/factsheet/2025/06/05/june-2025-update-to-global-poverty-lines">World Bank 2025</a>／<a href="https://www.fao.org/newsroom/detail/sofi-2025--fao-calls-for-urgent--coordinated-and-inclusive-action-to-end-global-hunger/">SOFI 2025</a>／<a href="https://www.seforall.org/publications/tracking-sdg7">Tracking SDG7</a>／<a href="https://data.unicef.org/resources/jmp-report-2025/">WHO/UNICEF JMP 2025</a></p>
+  </div>
+</footer>
+
+<script>
+{
+const T=[
+ {id:'world',name:'どこに すんでる？',c:'#ff6f91',q:'100人は どこに すんでいるかな？',parts:[['アジア',59,'#ff6f91'],['アフリカ',19,'#ffb020'],['ヨーロッパ',9,'#4a8fe7'],['中南米',8,'#2bb673'],['北米',5,'#9b6bdf']],text:'半分より多い 59人が アジアに すんでいるよ。アフリカの人は これから もっと ふえていくよ。オセアニア（オーストラリアなど）は 1人に たりない くらい。'},
+ {id:'net',name:'インターネット',c:'#2f80ed',n:76,unit:'人',q:'インターネットを つかっている人',text:'4人に3人が つかっているよ。でも 24人は まだ つかえない。その多くは、まずしい国や いなかに すむ人たちだよ。'},
+ {id:'phone',name:'けいたい電話',c:'#00a7b5',n:84,unit:'人',q:'けいたい電話を もっている人（10さい以上の100人で）',text:'10さい以上の 100人のうち 84人が けいたい電話を もっているよ。'},
+ {id:'ai',name:'AI',c:'#9b6bdf',n:19,unit:'人',q:'AIを つかっている人（はたらく おとな100人で）',text:'はたらく年代の おとなの 5人に1人くらいが、AIを つかいはじめているよ。国によって 大きく ちがうんだ。'},
+ {id:'city',name:'まち？いなか？',c:'#ff8a3d',parts:[['大きな都市',45,'#ff8a3d'],['町',36,'#ffc93c'],['農村',19,'#2bb673']],text:'45人が 大きな都市、36人が 町、19人が 農村に すんでいるよ。'},
+ {id:'water',name:'きれいな水',c:'#1aa0e6',n:26,unit:'人',q:'あんしんして のめる水が ない人',text:'4人に1人が、あんしんして のめる きれいな水を つかえないよ。'},
+ {id:'food',name:'ごはん',c:'#e6533c',n:8,unit:'人',q:'じゅうぶんに 食べられない人',text:'8人が、おなかいっぱい 食べられない日が つづいているよ。'},
+ {id:'light',name:'でんき',c:'#f2b705',n:8,unit:'人',q:'でんきが つかえない人',text:'8人の家には でんきが ないよ。その多くは アフリカに すんでいるよ。'},
+ {id:'money',name:'くらし',c:'#d4517a',n:10,unit:'人',q:'1日 約450円（3ドル）より少ないお金で くらす人',text:'10人が、1日 約450円より 少ないお金で くらしているよ。'},
+ {id:'age',name:'子ども・お年より',c:'#37b37e',parts:[['子ども（15さい未満）',25,'#37b37e'],['お年より（65さい以上）',10,'#7f8cff']],text:'子どもは 約25人、65さい以上の お年よりは 約10人。お年よりは これから ふえていくよ。'}
+];
+const person=(f)=>`<svg viewBox="0 0 24 30"><circle class="p" cx="12" cy="7.5" r="6" fill="${f}"/><path class="p" d="M3 29v-6a9 9 0 0 1 18 0v6z" fill="${f}"/><circle cx="9.8" cy="7.2" r=".9" fill="#ffffffcc"/><circle cx="14.2" cy="7.2" r=".9" fill="#ffffffcc"/></svg>`;
+const grid=document.getElementById('grid'),say=document.getElementById('say'),chips=document.getElementById('chips');
+grid.innerHTML=Array.from({length:100},()=>person('#dfe6ee')).join('');
+const heads=[...grid.querySelectorAll('svg')];
+chips.innerHTML=T.map(t=>`<button type="button" id="b-${t.id}" style="--c:${t.c}" aria-pressed="false">${t.name}</button>`).join('');
+function show(id){
+ const t=T.find(x=>x.id===id)||T[0];
+ const fills=[];
+ if(t.parts){t.parts.forEach(([,n,c])=>{for(let i=0;i<n;i++)fills.push(c)})}else{for(let i=0;i<t.n;i++)fills.push(t.c)}
+ heads.forEach((s,i)=>s.querySelectorAll('.p').forEach(p=>p.setAttribute('fill',fills[i]||'#dfe6ee')));
+ say.style.setProperty('--c',t.c);
+ say.innerHTML=t.parts
+  ? `<p class="q">${t.q||t.name}</p><div class="key">${t.parts.map(([l,n,c])=>`<span><i style="background:${c}"></i>${l} <b>${n}人</b></span>`).join('')}</div><p>${t.text}</p>`
+  : `<p class="q">${t.q}</p><p class="big">${t.n}<small>${t.unit}</small></p><p>${t.text}</p>`;
+ T.forEach(x=>document.getElementById('b-'+x.id).setAttribute('aria-pressed',x.id===t.id));
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.id.slice(2))});
+show('net');
+const R=[['インターネットを つかう',76,'#2f80ed'],['けいたい電話を もつ（10さい以上）',84,'#00a7b5'],['大きな都市に すむ',45,'#ff8a3d'],['子ども（15さい未満）',25,'#37b37e'],['AIを つかう（はたらく おとな）',19,'#9b6bdf'],['きれいな水が ない',26,'#1aa0e6'],['1日 約450円より 少なく くらす',10,'#d4517a'],['お年より（65さい以上）',10,'#7f8cff'],['じゅうぶん 食べられない',8,'#e6533c'],['でんきが ない',8,'#f2b705']];
+document.getElementById('rows').innerHTML=R.map(([l,n,c])=>`<div class="row"><span>${l}</span><div class="bar"><span style="width:${n}%;background:${c}"></span></div><b>${n}人</b></div>`).join('');
+}
+</script>
