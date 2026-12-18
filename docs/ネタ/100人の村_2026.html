@@ -73,7 +73,7 @@ footer{background:var(--sky)}
 
 <footer class="band">
   <div class="wrap src">
-    <p><b>このデータについて</b>　数字は 四捨五入した 約の数です。データの年は 2024〜2026年で、こうもくごとに ちがいます。携帯電話は「10さい以上」、AIは「はたらく年代のおとな」の中での わりあいです。AIの数字は Microsoft が じぶんのデータから出した すいけいです。中南米・北米・子ども・お年寄りの数は、ほかの数より あらい めやすです。</p>
+    <p><b>このデータについて</b>　数字は 四捨五入した 約の数です。データの年は 2024〜2026年で、こうもくごとに ちがいます。携帯電話は「10さい以上」、AIは「はたらく年代のおとな」の中での わりあいです。AIの数字は Microsoft が じぶんのデータから出した すいけいです（2026年なかごろ）。「大きな都市」は国連の新しい数え方で、国ごとの数え方だと都市は約58人です。すべての数字は出典で確認ずみです（2026年12月18日）。</p>
     <p>出典：<a href="https://www.itu.int/en/mediacentre/Pages/PR-2026-11-03-Facts-and-Figures.aspx">ITU Facts and Figures 2026</a>／<a href="https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/">Microsoft AI Diffusion 2026</a>／<a href="https://www.un.org/en/desa/WUP-2025">UN World Urbanization Prospects 2025</a>／<a href="https://ourworldindata.org/un-population-2024-revision">UN World Population Prospects 2024</a>／<a href="https://www.worldbank.org/en/news/factsheet/2025/06/05/june-2025-update-to-global-poverty-lines">World Bank 2025</a>／<a href="https://www.fao.org/newsroom/detail/sofi-2025--fao-calls-for-urgent--coordinated-and-inclusive-action-to-end-global-hunger/">SOFI 2025</a>／<a href="https://www.seforall.org/publications/tracking-sdg7">Tracking SDG7</a>／<a href="https://data.unicef.org/resources/jmp-report-2025/">WHO/UNICEF JMP 2025</a></p>
   </div>
 </footer>
@@ -81,16 +81,16 @@ footer{background:var(--sky)}
 <script>
 {
 const T=[
- {id:'world',name:'どこに すんでる？',c:'#ff6f91',q:'100人は どこに すんでいるかな？',parts:[['アジア',59,'#ff6f91'],['アフリカ',19,'#ffb020'],['ヨーロッパ',9,'#4a8fe7'],['中南米',8,'#2bb673'],['北米',5,'#9b6bdf']],text:'半分より多い 59人が アジアに すんでいるよ。アフリカの人は これから もっと ふえていくよ。オセアニア（オーストラリアなど）は 1人に たりない くらい。'},
+ {id:'world',name:'どこに すんでる？',c:'#ff6f91',q:'100人は どこに すんでいるかな？',parts:[['アジア',59,'#ff6f91'],['アフリカ',19,'#ffb020'],['ヨーロッパ',9,'#4a8fe7'],['中南米',8,'#2bb673'],['北米',5,'#9b6bdf']],extra:'オセアニア 1人未満（約0.6人）',text:'半分より多い 59人が アジアに すんでいるよ。アフリカの人は これから もっと ふえていくよ。オセアニア（オーストラリアなど）は 1人に たりない 約0.6人だから、絵には 出てこないんだ。'},
  {id:'net',name:'インターネット',c:'#2f80ed',n:76,unit:'人',q:'インターネットを つかっている人',text:'4人に3人が つかっているよ。でも 24人は まだ つかえない。その多くは、まずしい国や いなかに すむ人たちだよ。'},
  {id:'phone',name:'けいたい電話',c:'#00a7b5',n:84,unit:'人',q:'けいたい電話を もっている人（10さい以上の100人で）',text:'10さい以上の 100人のうち 84人が けいたい電話を もっているよ。'},
- {id:'ai',name:'AI',c:'#9b6bdf',n:19,unit:'人',q:'AIを つかっている人（はたらく おとな100人で）',text:'はたらく年代の おとなの 5人に1人くらいが、AIを つかいはじめているよ。国によって 大きく ちがうんだ。'},
- {id:'city',name:'まち？いなか？',c:'#ff8a3d',parts:[['大きな都市',45,'#ff8a3d'],['町',36,'#ffc93c'],['農村',19,'#2bb673']],text:'45人が 大きな都市、36人が 町、19人が 農村に すんでいるよ。'},
+ {id:'ai',name:'AI',c:'#9b6bdf',n:19,unit:'人',q:'AIを つかっている人（はたらく おとな100人で・2026年なかごろ）',text:'はたらく年代の おとなの 5人に1人くらいが、AIを つかいはじめているよ。1年前より ふえていて、国によって 大きく ちがうんだ。'},
+ {id:'city',name:'まち？いなか？',c:'#ff8a3d',parts:[['大きな都市',45,'#ff8a3d'],['町',36,'#ffc93c'],['農村',19,'#2bb673']],text:'45人が 大きな都市、36人が 町、19人が 農村に すんでいるよ。（国ごとの数え方だと「都市」は 約58人になるよ）'},
  {id:'water',name:'きれいな水',c:'#1aa0e6',n:26,unit:'人',q:'あんしんして のめる水が ない人',text:'4人に1人が、あんしんして のめる きれいな水を つかえないよ。'},
  {id:'food',name:'ごはん',c:'#e6533c',n:8,unit:'人',q:'じゅうぶんに 食べられない人',text:'8人が、おなかいっぱい 食べられない日が つづいているよ。'},
  {id:'light',name:'でんき',c:'#f2b705',n:8,unit:'人',q:'でんきが つかえない人',text:'8人の家には でんきが ないよ。その多くは アフリカに すんでいるよ。'},
  {id:'money',name:'くらし',c:'#d4517a',n:10,unit:'人',q:'1日 約450円（3ドル）より少ないお金で くらす人',text:'10人が、1日 約450円より 少ないお金で くらしているよ。'},
- {id:'age',name:'子ども・お年より',c:'#37b37e',parts:[['子ども（15さい未満）',25,'#37b37e'],['お年より（65さい以上）',10,'#7f8cff']],text:'子どもは 約25人、65さい以上の お年よりは 約10人。お年よりは これから ふえていくよ。'}
+ {id:'age',name:'子ども・お年より',c:'#37b37e',parts:[['子ども（15さい未満）',24,'#37b37e'],['お年より（65さい以上）',10,'#7f8cff']],text:'子どもは 約24人、65さい以上の お年よりは 約10人。お年よりは これから ふえていくよ。'}
 ];
 const person=(f)=>`<svg viewBox="0 0 24 30"><circle class="p" cx="12" cy="7.5" r="6" fill="${f}"/><path class="p" d="M3 29v-6a9 9 0 0 1 18 0v6z" fill="${f}"/><circle cx="9.8" cy="7.2" r=".9" fill="#ffffffcc"/><circle cx="14.2" cy="7.2" r=".9" fill="#ffffffcc"/></svg>`;
 const grid=document.getElementById('grid'),say=document.getElementById('say'),chips=document.getElementById('chips');
@@ -104,13 +104,13 @@ function show(id){
  heads.forEach((s,i)=>s.querySelectorAll('.p').forEach(p=>p.setAttribute('fill',fills[i]||'#dfe6ee')));
  say.style.setProperty('--c',t.c);
  say.innerHTML=t.parts
-  ? `<p class="q">${t.q||t.name}</p><div class="key">${t.parts.map(([l,n,c])=>`<span><i style="background:${c}"></i>${l} <b>${n}人</b></span>`).join('')}</div><p>${t.text}</p>`
+  ? `<p class="q">${t.q||t.name}</p><div class="key">${t.parts.map(([l,n,c])=>`<span><i style="background:${c}"></i>${l} <b>${n}人</b></span>`).join('')}${t.extra?`<span><i style="background:#dfe6ee"></i>${t.extra}</span>`:''}</div><p>${t.text}</p>`
   : `<p class="q">${t.q}</p><p class="big">${t.n}<small>${t.unit}</small></p><p>${t.text}</p>`;
  T.forEach(x=>document.getElementById('b-'+x.id).setAttribute('aria-pressed',x.id===t.id));
 }
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.id.slice(2))});
 show('net');
-const R=[['インターネットを つかう',76,'#2f80ed'],['けいたい電話を もつ（10さい以上）',84,'#00a7b5'],['大きな都市に すむ',45,'#ff8a3d'],['子ども（15さい未満）',25,'#37b37e'],['AIを つかう（はたらく おとな）',19,'#9b6bdf'],['きれいな水が ない',26,'#1aa0e6'],['1日 約450円より 少なく くらす',10,'#d4517a'],['お年より（65さい以上）',10,'#7f8cff'],['じゅうぶん 食べられない',8,'#e6533c'],['でんきが ない',8,'#f2b705']];
+const R=[['インターネットを つかう',76,'#2f80ed'],['けいたい電話を もつ（10さい以上）',84,'#00a7b5'],['大きな都市に すむ',45,'#ff8a3d'],['子ども（15さい未満）',24,'#37b37e'],['AIを つかう（はたらく おとな・2026年）',19,'#9b6bdf'],['きれいな水が ない',26,'#1aa0e6'],['1日 約450円より 少なく くらす',10,'#d4517a'],['お年より（65さい以上）',10,'#7f8cff'],['じゅうぶん 食べられない',8,'#e6533c'],['でんきが ない',8,'#f2b705']];
 document.getElementById('rows').innerHTML=R.map(([l,n,c])=>`<div class="row"><span>${l}</span><div class="bar"><span style="width:${n}%;background:${c}"></span></div><b>${n}人</b></div>`).join('');
 }
 </script>
