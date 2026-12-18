@@ -1,5 +1,5 @@
 <title>100人の村 2026</title>
-<meta name="claude:search" content="世界を100人の村にたとえて、2026年のデータを子どもにも分かるように絵で見せるページ。100人の小さな人の絵の色が変わり、インターネットやAI、水や電気などの人数がひと目で分かる。ボタンでテーマを切りかえる、かわいい絵本のような図解。">
+<meta name="claude:search" content="世界を100人の村にたとえて、2026年のデータを子どもにも分かるように絵で見せるページ。100人の小さな人の絵の色が変わり、インターネットやAI、水や電気などの人数がひと目で分かる。最後に、自分ごととして考える3つの問いがある、かわいい絵本のような図解。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
@@ -48,6 +48,12 @@ h2{font-size:clamp(24px,4vw,32px);margin:0;font-weight:900}
 .src{font-size:13px;color:var(--soft)}
 .src a{color:var(--soft)}
 footer{background:var(--sky)}
+.think{background:#fff1c9}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+@media(max-width:700px){.qs{grid-template-columns:minmax(0,1fr)}}
+.qs div{background:#fff;border-radius:22px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 6px 0 #ffe08a}
+.qs b{flex:none;width:36px;height:36px;border-radius:50%;background:#ffb020;color:#fff;display:grid;place-items:center;font-size:18px}
+.qs p{margin:0;font-weight:700}
 </style>
 
 <section class="band hero">
@@ -66,8 +72,20 @@ footer{background:var(--sky)}
 <section class="band all">
   <div class="wrap">
     <h2>ぜんぶ ならべて くらべてみよう</h2>
-    <p class="lead">インターネットを つかう人は 4人に3人。でも、きれいな水が のめない人も 4人に1人 いるよ。</p>
+    <p class="lead">この数字は、だれかと くらべるためじゃなくて、いまの せかいを しるためのものだよ。</p>
     <div class="rows" id="rows"></div>
+  </div>
+</section>
+
+<section class="band think">
+  <div class="wrap">
+    <h2>この村の 100人は、みんな なかま</h2>
+    <p class="lead">「じぶんは めぐまれていて よかった」で おわらせないでね。しって、じぶんのこととして かんがえて、みんなのために うごく。その いりぐちが、この100人の村だよ。</p>
+    <div class="qs">
+      <div><b>1</b><p>じぶんと ちがう くらしをしている人のことで、もっと しりたいことは なに？</p></div>
+      <div><b>2</b><p>もし きみが ほかの1人だったら、どんな きもちかな？</p></div>
+      <div><b>3</b><p>この村の なかまのために、きょう できることは なに？</p></div>
+    </div>
   </div>
 </section>
 
@@ -82,7 +100,7 @@ footer{background:var(--sky)}
 {
 const T=[
  {id:'world',name:'どこに すんでる？',c:'#ff6f91',q:'100人は どこに すんでいるかな？',parts:[['アジア',59,'#ff6f91'],['アフリカ',19,'#ffb020'],['ヨーロッパ',9,'#4a8fe7'],['中南米',8,'#2bb673'],['北米',5,'#9b6bdf']],extra:'オセアニア 1人未満（約0.6人）',text:'半分より多い 59人が アジアに すんでいるよ。アフリカの人は これから もっと ふえていくよ。オセアニア（オーストラリアなど）は 1人に たりない 約0.6人だから、絵には 出てこないんだ。'},
- {id:'net',name:'インターネット',c:'#2f80ed',n:76,unit:'人',q:'インターネットを つかっている人',text:'4人に3人が つかっているよ。でも 24人は まだ つかえない。その多くは、まずしい国や いなかに すむ人たちだよ。'},
+ {id:'net',name:'インターネット',c:'#2f80ed',n:76,unit:'人',q:'インターネットを つかっている人',text:'4人に3人が つかっているよ。でも 24人は まだ つかえない。インターネットが まだ とどいていない まちや、つかうのに お金が かかりすぎる ばしょに すんでいるんだ。'},
  {id:'phone',name:'けいたい電話',c:'#00a7b5',n:84,unit:'人',q:'けいたい電話を もっている人（10さい以上の100人で）',text:'10さい以上の 100人のうち 84人が けいたい電話を もっているよ。'},
  {id:'ai',name:'AI',c:'#9b6bdf',n:19,unit:'人',q:'AIを つかっている人（はたらく おとな100人で・2026年なかごろ）',text:'はたらく年代の おとなの 5人に1人くらいが、AIを つかいはじめているよ。1年前より ふえていて、国によって 大きく ちがうんだ。'},
  {id:'city',name:'まち？いなか？',c:'#ff8a3d',parts:[['大きな都市',45,'#ff8a3d'],['町',36,'#ffc93c'],['農村',19,'#2bb673']],text:'45人が 大きな都市、36人が 町、19人が 農村に すんでいるよ。（国ごとの数え方だと「都市」は 約58人になるよ）'},
