@@ -18,7 +18,9 @@ FILL = re.compile(r'【[^】]*(希|行|たら|から|書|メモ|例)[^】]*】')
 
 
 def date_key(m, d):
-    return f'{YEAR}-{int(m):02d}-{int(d):02d}'
+    # 1〜6月は次の年（例：1/1 → 2027-01-01）
+    y = YEAR if int(m) >= 7 else YEAR + 1
+    return f'{y}-{int(m):02d}-{int(d):02d}'
 
 
 def parse_threads(path):
